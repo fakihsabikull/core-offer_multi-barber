@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BARBERFLOW — Penawaran Utama Mitra Barbershop</title>
+    <link rel="icon" type="image/png" href="barberflowlogo2.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #F7F6F2;
-            color: #141413;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F5F5F4;
+            color: #111111;
         }
-        .font-display {
-            font-family: 'Newsreader', serif;
+        .font-editorial {
+            font-family: 'Newsreader', Georgia, serif;
+        }
+        .bg-grid-pattern {
+            background-image: radial-gradient(#D6D3D1 1px, transparent 1px);
+            background-size: 20px 20px;
         }
         .tab-panel {
             display: none;
@@ -25,282 +30,347 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-[#141413] selection:text-white">
+<body class="antialiased selection:bg-[#111111] selection:text-white flex flex-col min-h-screen">
 
-    <!-- Top Navigation Bar -->
-    <nav class="border-b border-[#D8D6CE] bg-[#F7F6F2]">
-        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Sticky Glass Navbar -->
+    <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-[#F5F5F4]/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-white border border-stone-200 p-1 flex items-center justify-center shadow-2xs group-hover:scale-105 transition overflow-hidden">
+                    <img src="barberflowlogo2.png" alt="Logo BarberFlow" class="w-full h-full object-contain">
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold tracking-tight text-sm sm:text-base text-[#111111] leading-none">BARBERFLOW</span>
+                    <span class="text-[11px] font-medium text-stone-500 mt-0.5">Penawaran Utama Mitra</span>
+                </div>
+            </a>
+
             <div class="flex items-center gap-3">
-                <span class="font-extrabold tracking-tight text-base text-[#141413]">BARBERFLOW</span>
-                <span class="text-[#D8D6CE]">/</span>
-                <span class="text-xs font-medium text-[#52514D]">Platform E-Booking dan Katalog Multi-Barbershop</span>
+                <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-medium text-stone-600">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Program Kemitraan Barbershop Lokal
+                </span>
+                <a href="#form-pesan" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111111] hover:bg-stone-800 text-white text-xs font-semibold transition shadow-sm">
+                    <span>Daftar Mitra</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
             </div>
-            <span class="hidden sm:inline-block text-xs font-medium text-[#52514D]">
-                Program Kemitraan Barbershop Lokal
-            </span>
         </div>
-    </nav>
+    </header>
 
     <!-- Main Content -->
-    <main class="max-w-5xl mx-auto px-6 py-10 md:py-14">
+    <main class="flex-1 bg-grid-pattern">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
 
-        <!-- Tab Selector Bar -->
-        <div class="mb-10">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#52514D] mb-3">
-                Pilih Kebutuhan Operasional Barbershop Anda
-            </p>
-            <div class="grid sm:grid-cols-2 gap-3" role="tablist">
-                <button type="button" id="tabBtn1" onclick="selectOfferTab(1)"
-                    class="text-left p-4 sm:p-5 border border-[#141413] bg-[#141413] text-white transition cursor-pointer">
-                    <span class="block text-[11px] font-bold uppercase tracking-wider opacity-75">Pilihan 01 &bull; Sekali Beli</span>
-                    <span class="block text-base sm:text-lg font-bold mt-1">Kalkulator Komisi &amp; Kas Harian — Rp25.000</span>
-                    <span class="block text-xs mt-1 opacity-85">Template pembukuan otomatis pemisah kas toko dan bagi hasil capster.</span>
-                </button>
+            <!-- Tab Selector Cards -->
+            <div class="mb-10">
+                <div class="flex items-center justify-between mb-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-stone-600">
+                        Pilih Kebutuhan Operasional Barbershop Anda
+                    </p>
+                    <span class="hidden sm:inline text-xs text-stone-500">Klik kartu untuk melihat rincian</span>
+                </div>
 
-                <button type="button" id="tabBtn2" onclick="selectOfferTab(2)"
-                    class="text-left p-4 sm:p-5 border border-[#D8D6CE] bg-white text-[#141413] hover:border-[#141413] transition cursor-pointer">
-                    <span class="block text-[11px] font-bold uppercase tracking-wider text-[#52514D]">Pilihan 02 &bull; Langganan 30 Hari</span>
-                    <span class="block text-base sm:text-lg font-bold mt-1">Paket Mitra Reguler — Rp45.000</span>
-                    <span class="block text-xs mt-1 text-[#52514D]">Sistem e-booking online penuh untuk operasional 1 hingga 2 kursi capster.</span>
-                </button>
+                <div class="grid sm:grid-cols-2 gap-4" role="tablist">
+                    <button type="button" id="tabBtn1" onclick="selectOfferTab(1)"
+                        class="text-left p-5 rounded-2xl border-2 border-[#111111] bg-[#111111] text-white shadow-sm transition-all cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-300">Pilihan 01 &bull; Sekali Beli</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                        </div>
+                        <span class="block text-base sm:text-lg font-bold mt-1.5">Kalkulator Komisi &amp; Kas Harian &mdash; Rp25.000</span>
+                        <span class="block text-xs mt-1 text-stone-300 leading-relaxed">Template pembukuan otomatis pemisah kas toko dan bagi hasil capster.</span>
+                    </button>
+
+                    <button type="button" id="tabBtn2" onclick="selectOfferTab(2)"
+                        class="text-left p-5 rounded-2xl border-2 border-stone-200 bg-white text-[#111111] hover:border-stone-400 shadow-2xs transition-all cursor-pointer">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Pilihan 02 &bull; Langganan 30 Hari</span>
+                            <span class="w-2.5 h-2.5 rounded-full border border-stone-300"></span>
+                        </div>
+                        <span class="block text-base sm:text-lg font-bold mt-1.5">Paket Mitra Reguler &mdash; Rp45.000</span>
+                        <span class="block text-xs mt-1 text-stone-500 leading-relaxed">Sistem e-booking online penuh untuk operasional 1 hingga 2 kursi capster.</span>
+                    </button>
+                </div>
             </div>
-        </div>
 
-        <!-- 2 Column Layout -->
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- 12-Column Grid -->
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-            <!-- Kolom Kiri: Konten Dinamis Sesuai Tab -->
-            <div class="lg:col-span-7">
+                <!-- KOLOM KIRI: KONTEN DINAMIS SESUAI TAB -->
+                <div class="lg:col-span-7 space-y-8">
 
-                <!-- PANEL TAB 1: KALKULATOR KOMISI & KAS HARIAN -->
-                <div id="panelTab1" class="tab-panel active space-y-8">
-                    <div class="space-y-4">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#ECEEF2] text-[11px] font-bold uppercase tracking-wider text-[#141413]">
-                            <span class="w-1.5 h-1.5 bg-[#141413] inline-block"></span>
-                            <span>Perangkat Pembukuan Barbershop</span>
+                    <!-- PANEL TAB 1: KALKULATOR KOMISI & KAS HARIAN -->
+                    <div id="panelTab1" class="tab-panel active space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-stone-200 text-xs font-semibold text-[#111111] shadow-2xs">
+                            <span class="px-1.5 py-0.5 rounded bg-[#111111] text-white text-[10px] font-bold uppercase">Perangkat Kasir</span>
+                            <span>Pembukuan Barbershop &bull; Sekali Beli</span>
                         </div>
 
-                        <h1 class="font-display text-4xl sm:text-5xl text-[#141413] leading-[1.12] tracking-tight">
+                        <h1 class="font-editorial text-3xl sm:text-5xl font-medium text-[#111111] leading-[1.12] tracking-tight">
                             Pisahkan uang kas toko dan komisi capster secara otomatis tanpa salah hitung.
                         </h1>
 
-                        <p class="text-[#52514D] text-base leading-relaxed">
-                            Mencampur uang pemasukan harian dengan perhitungan bagi hasil capster sering memicu selisih saat tutup buku malam. <strong>Kalkulator Komisi &amp; Kas Harian</strong> memisahkan omzet bersih kas toko dengan persentase komisi tiap capster secara otomatis, sementara hasil penjualan produk seperti pomade dan hair tonic masuk penuh ke kas toko.
+                        <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                            Mencampur uang pemasukan harian dengan perhitungan bagi hasil capster sering memicu selisih saat tutup buku malam. <strong class="text-[#111111]">Kalkulator Komisi &amp; Kas Harian</strong> memisahkan omzet bersih kas toko dengan persentase komisi tiap capster secara otomatis, sementara hasil penjualan produk seperti pomade dan hair tonic masuk penuh ke kas toko.
                         </p>
-                    </div>
 
-                    <!-- Rincian 3 Bagian Utama -->
-                    <div class="border border-[#D8D6CE] bg-white">
-                        <div class="px-5 py-3.5 border-b border-[#D8D6CE] bg-[#ECEEF2]">
-                            <h2 class="text-xs font-bold uppercase tracking-wider text-[#141413]">Rincian 3 Bagian Utama di Dalam File</h2>
-                        </div>
-                        <div class="divide-y divide-[#D8D6CE]">
-                            <div class="p-5 space-y-1.5">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="text-xs font-extrabold px-2 py-0.5 bg-[#141413] text-white">01</span>
-                                    <h3 class="text-sm font-bold text-[#141413]">Pengaturan Data Capster &amp; Tarif</h3>
-                                </div>
-                                <p class="text-xs text-[#52514D] leading-relaxed pl-9">
-                                    Atur nama capster, daftar harga layanan cukur, serta persentase komisi masing-masing kursi sesuai aturan toko Anda seperti pembagian 50 banding 50, 60 banding 40, atau persentase khusus.
-                                </p>
+                        <!-- Rincian 3 Bagian Utama -->
+                        <div class="bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-xs">
+                            <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
+                                <h2 class="text-xs font-bold uppercase tracking-wider text-[#111111]">Rincian 3 Bagian Utama di Dalam File</h2>
+                                <span class="text-[11px] font-medium text-stone-500">Excel &amp; Google Sheets</span>
                             </div>
-
-                            <div class="p-5 space-y-1.5">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="text-xs font-extrabold px-2 py-0.5 bg-[#141413] text-white">02</span>
-                                    <h3 class="text-sm font-bold text-[#141413]">Input Transaksi Harian Otomatis</h3>
+                            <div class="divide-y divide-stone-100">
+                                <div class="p-5 flex items-start gap-3.5">
+                                    <span class="w-6 h-6 rounded-lg bg-stone-100 border border-stone-200 text-[#111111] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-[#111111]">Pengaturan Data Capster &amp; Tarif</h3>
+                                        <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+                                            Atur nama capster, daftar harga layanan cukur, serta persentase komisi masing-masing kursi sesuai aturan toko Anda seperti pembagian 50 banding 50, 60 banding 40, atau persentase khusus.
+                                        </p>
+                                    </div>
                                 </div>
-                                <p class="text-xs text-[#52514D] leading-relaxed pl-9">
-                                    Cukup pilih nama capster dan layanan setiap pelanggan selesai cukur. Rumus langsung memisahkan hak komisi jasa capster dan memasukkan penjualan produk pomade atau hair tonic secara penuh ke kas toko.
-                                </p>
-                            </div>
 
-                            <div class="p-5 space-y-1.5">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="text-xs font-extrabold px-2 py-0.5 bg-[#141413] text-white">03</span>
-                                    <h3 class="text-sm font-bold text-[#141413]">Rekap Gaji Komisi Bulanan</h3>
+                                <div class="p-5 flex items-start gap-3.5">
+                                    <span class="w-6 h-6 rounded-lg bg-stone-100 border border-stone-200 text-[#111111] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-[#111111]">Input Transaksi Harian Otomatis</h3>
+                                        <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+                                            Cukup pilih nama capster dan layanan setiap pelanggan selesai cukur. Rumus langsung memisahkan hak komisi jasa capster dan memasukkan penjualan produk pomade atau hair tonic secara penuh ke kas toko.
+                                        </p>
+                                    </div>
                                 </div>
-                                <p class="text-xs text-[#52514D] leading-relaxed pl-9">
-                                    Ringkasan total pendapatan bersih pemilik toko dan slip rincian gaji komisi masing-masing capster tersusun otomatis untuk mingguan maupun tutup buku bulanan.
-                                </p>
+
+                                <div class="p-5 flex items-start gap-3.5">
+                                    <span class="w-6 h-6 rounded-lg bg-stone-100 border border-stone-200 text-[#111111] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-[#111111]">Rekap Gaji Komisi Bulanan</h3>
+                                        <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+                                            Ringkasan total pendapatan bersih pemilik toko dan slip rincian gaji komisi masing-masing capster tersusun otomatis untuk mingguan maupun tutup buku bulanan.
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Highlight Nilai -->
-                    <div class="border-l-2 border-[#141413] pl-5 py-1 space-y-1.5">
-                        <p class="text-sm font-bold text-[#141413]">Sekali bayar Rp25.000 untuk pemakaian selamanya</p>
-                        <p class="text-sm text-[#52514D] leading-relaxed">
-                            File siap pakai di Excel maupun Google Sheets pada ponsel atau laptop kasir tanpa biaya langganan bulanan dan tanpa perlu membeli mesin kasir mahal.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- PANEL TAB 2: PAKET MITRA REGULER -->
-                <div id="panelTab2" class="tab-panel space-y-8">
-                    <div class="space-y-4">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#ECEEF2] text-[11px] font-bold uppercase tracking-wider text-[#141413]">
-                            <span class="w-1.5 h-1.5 bg-[#141413] inline-block"></span>
-                            <span>Langganan Standar Operasional Harian</span>
                         </div>
 
-                        <h1 class="font-display text-4xl sm:text-5xl text-[#141413] leading-[1.12] tracking-tight">
+                        <!-- Highlight Value Box -->
+                        <div class="bg-stone-900 text-white rounded-2xl p-5 flex items-start gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-sm font-bold">Sekali bayar Rp25.000 untuk pemakaian selamanya</p>
+                                <p class="text-xs text-stone-300 leading-relaxed">
+                                    File siap pakai di Excel maupun Google Sheets pada ponsel atau laptop kasir tanpa biaya langganan bulanan dan tanpa perlu membeli mesin kasir mahal.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL TAB 2: PAKET MITRA REGULER -->
+                    <div id="panelTab2" class="tab-panel space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-stone-200 text-xs font-semibold text-[#111111] shadow-2xs">
+                            <span class="px-1.5 py-0.5 rounded bg-[#111111] text-white text-[10px] font-bold uppercase">Paket Inti</span>
+                            <span>Operasional Harian &bull; Masa Aktif 30 Hari</span>
+                        </div>
+
+                        <h1 class="font-editorial text-3xl sm:text-5xl font-medium text-[#111111] leading-[1.12] tracking-tight">
                             Kelola antrean harian lebih tertib dan profesional tanpa biaya kasir mahal.
                         </h1>
 
-                        <p class="text-[#52514D] text-base leading-relaxed">
-                            Layanan langganan standar operasional harian bagi barbershop lokal dengan 1 hingga 2 kursi capster aktif. <strong>Paket Mitra Reguler</strong> menjaga jadwal cukur tetap tertata dari ponsel pelanggan, etalase layanan mudah diakses, dan pembagian komisi tercatat rapi selama 30 hari penuh.
+                        <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                            Layanan langganan standar operasional harian bagi barbershop lokal dengan 1 hingga 2 kursi capster aktif. <strong class="text-[#111111]">Paket Mitra Reguler</strong> menjaga jadwal cukur tetap tertata dari ponsel pelanggan, etalase layanan mudah diakses, dan pembagian komisi tercatat rapi selama 30 hari penuh.
                         </p>
+
+                        <!-- Rincian 4 Fasilitas Utama -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-white border border-stone-200/90 rounded-2xl p-5 space-y-2 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-stone-100 text-[10px] font-bold uppercase tracking-wider text-stone-700">Fasilitas 01</span>
+                                <h3 class="text-sm font-bold text-[#111111]">E-Booking Antrean Online Tanpa Batas</h3>
+                                <p class="text-xs text-stone-500 leading-relaxed">
+                                    Pelanggan dapat memesan jadwal cukur dan memilih jam kedatangan secara online setiap hari tanpa batasan kuota bulanan sehingga ruang tunggu tidak menumpuk.
+                                </p>
+                            </div>
+
+                            <div class="bg-white border border-stone-200/90 rounded-2xl p-5 space-y-2 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-stone-100 text-[10px] font-bold uppercase tracking-wider text-stone-700">Fasilitas 02</span>
+                                <h3 class="text-sm font-bold text-[#111111]">Kapasitas Maksimal 2 Kursi Capster Terpisah</h3>
+                                <p class="text-xs text-stone-500 leading-relaxed">
+                                    Mendukung operasional 1 hingga 2 capster aktif dengan daftar jadwal antrean terpisah di masing-masing akun agar antrean antar kursi tidak saling bentrok.
+                                </p>
+                            </div>
+
+                            <div class="bg-white border border-stone-200/90 rounded-2xl p-5 space-y-2 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-stone-100 text-[10px] font-bold uppercase tracking-wider text-stone-700">Fasilitas 03</span>
+                                <h3 class="text-sm font-bold text-[#111111]">Etalase Katalog Gaya &amp; Maks. 15 Produk</h3>
+                                <p class="text-xs text-stone-500 leading-relaxed">
+                                    Menampilkan daftar tarif layanan cukur, foto referensi hasil potongan, serta hingga 15 item produk perawatan seperti pomade, clay, dan hair tonic.
+                                </p>
+                            </div>
+
+                            <div class="bg-white border border-stone-200/90 rounded-2xl p-5 space-y-2 shadow-2xs">
+                                <span class="inline-block px-2 py-0.5 rounded bg-stone-100 text-[10px] font-bold uppercase tracking-wider text-stone-700">Fasilitas 04</span>
+                                <h3 class="text-sm font-bold text-[#111111]">Rekap Omzet, Komisi &amp; Kit QR Meja Kasir</h3>
+                                <p class="text-xs text-stone-500 leading-relaxed">
+                                    Pencatatan otomatis omzet bersih toko dan persentase komisi capster setiap transaksi selesai, dilengkapi tautan serta Kit Kode QR siap tempel di meja kasir.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Highlight Value Box -->
+                        <div class="bg-stone-900 text-white rounded-2xl p-5 flex items-start gap-4">
+                            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-sm font-bold">Setara Rp1.500 per hari operasional selama 30 hari</p>
+                                <p class="text-xs text-stone-300 leading-relaxed">
+                                    Biaya langganan <strong>Rp45.000 per bulan</strong> hanya setara dengan 2 kali tarif potong rambut dalam sebulan penuh. Cukup dari 2 pelanggan baru melalui platform BARBERFLOW, biaya langganan sudah tertutup sepenuhnya.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Rincian 4 Fasilitas Utama -->
-                    <div class="grid sm:grid-cols-2 gap-5 pt-1">
-                        <div class="bg-white border border-[#D8D6CE] p-5 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#52514D]">Fasilitas 01</span>
-                            <h3 class="text-sm font-bold text-[#141413]">E-Booking Antrean Online Tanpa Batas</h3>
-                            <p class="text-xs text-[#52514D] leading-relaxed">
-                                Pelanggan dapat memesan jadwal cukur dan memilih jam kedatangan secara online setiap hari tanpa batasan kuota bulanan sehingga ruang tunggu tidak menumpuk.
-                            </p>
+                    <!-- Official Brand Signature Card (Logo Besar) -->
+                    <div class="bg-white border border-stone-200/90 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+                        <div class="w-44 sm:w-48 shrink-0 flex items-center justify-center">
+                            <img src="barberflowlogo1.png" alt="BarberFlow Cutting & Styling" class="w-full h-auto object-contain">
                         </div>
-
-                        <div class="bg-white border border-[#D8D6CE] p-5 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#52514D]">Fasilitas 02</span>
-                            <h3 class="text-sm font-bold text-[#141413]">Kapasitas Maksimal 2 Kursi Capster Terpisah</h3>
-                            <p class="text-xs text-[#52514D] leading-relaxed">
-                                Mendukung operasional 1 hingga 2 capster aktif dengan daftar jadwal antrean terpisah di masing-masing akun agar antrean antar kursi tidak saling bentrok.
-                            </p>
-                        </div>
-
-                        <div class="bg-white border border-[#D8D6CE] p-5 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#52514D]">Fasilitas 03</span>
-                            <h3 class="text-sm font-bold text-[#141413]">Etalase Katalog Gaya &amp; Maksimal 15 Produk Perawatan</h3>
-                            <p class="text-xs text-[#52514D] leading-relaxed">
-                                Menampilkan daftar tarif layanan cukur, foto referensi hasil potongan, serta hingga 15 item produk perawatan seperti pomade, clay, dan hair tonic.
-                            </p>
-                        </div>
-
-                        <div class="bg-white border border-[#D8D6CE] p-5 space-y-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#52514D]">Fasilitas 04</span>
-                            <h3 class="text-sm font-bold text-[#141413]">Rekap Omzet &amp; Komisi Otomatis beserta Kit Kode QR Meja Kasir</h3>
-                            <p class="text-xs text-[#52514D] leading-relaxed">
-                                Pencatatan otomatis omzet bersih toko dan persentase komisi capster setiap transaksi selesai, dilengkapi tautan serta Kit Kode QR siap tempel di meja kasir dan cermin.
+                        <div class="text-center sm:text-left border-t sm:border-t-0 sm:border-l border-stone-200 pt-3 sm:pt-0 sm:pl-5 space-y-1">
+                            <p class="text-xs font-bold text-[#111111]">Kemitraan Resmi Ekosistem BarberFlow</p>
+                            <p class="text-xs text-stone-500 leading-relaxed">
+                                Dikembangkan oleh Tim RPL SMKN 1 Kawali dalam program PKL PT Inovindo Digital Media. Tanpa kontrak mengikat.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Highlight Nilai -->
-                    <div class="border-l-2 border-[#141413] pl-5 py-1 space-y-1.5">
-                        <p class="text-sm font-bold text-[#141413]">Setara Rp1.500 per hari operasional selama 30 hari</p>
-                        <p class="text-sm text-[#52514D] leading-relaxed">
-                            Biaya langganan <strong>Rp45.000 per bulan</strong> hanya setara dengan 2 kali tarif potong rambut dalam sebulan penuh. Cukup dari 2 pelanggan baru melalui platform BARBERFLOW, biaya langganan sudah tertutup sepenuhnya.
+                </div>
+
+                <!-- KOLOM KANAN: FORM PEMESANAN DINAMIS -->
+                <div id="form-pesan" class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                        <!-- Header Harga Dinamis -->
+                        <div class="pb-5 mb-6 border-b border-stone-100 flex items-end justify-between gap-4">
+                            <div>
+                                <span id="formBadgeText" class="inline-block px-2.5 py-1 rounded-md bg-stone-100 text-[11px] font-bold uppercase tracking-wider text-stone-700">
+                                    Pembelian Sekali Bayar
+                                </span>
+                                <h2 id="formTitleText" class="text-lg sm:text-xl font-bold text-[#111111] mt-2 tracking-tight">Kalkulator Komisi &amp; Kas Harian</h2>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span id="formPriceText" class="text-2xl font-extrabold text-[#111111] tracking-tight">Rp25.000</span>
+                                <span id="formPeriodText" class="text-xs text-stone-500 block">sekali beli</span>
+                            </div>
+                        </div>
+
+                        <form id="orderForm" class="space-y-4">
+                            <div>
+                                <label for="ownerName" class="block text-xs font-semibold text-[#111111] mb-1.5">Nama Pemilik atau Pengelola <span class="text-stone-400">*</span></label>
+                                <input type="text" id="ownerName" required placeholder="Masukkan nama lengkap Anda"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-[#111111] placeholder:text-stone-400 focus:outline-none focus:border-[#111111] focus:bg-white transition">
+                            </div>
+
+                            <div>
+                                <label for="shopName" class="block text-xs font-semibold text-[#111111] mb-1.5">Nama Barbershop <span class="text-stone-400">*</span></label>
+                                <input type="text" id="shopName" required placeholder="Contoh: Kawali Classic Barbershop"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-[#111111] placeholder:text-stone-400 focus:outline-none focus:border-[#111111] focus:bg-white transition">
+                            </div>
+
+                            <div>
+                                <label for="whatsapp" class="block text-xs font-semibold text-[#111111] mb-1.5">Nomor WhatsApp Aktif <span class="text-stone-400">*</span></label>
+                                <input type="tel" id="whatsapp" required placeholder="08xxxxxxxxxx"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-[#111111] placeholder:text-stone-400 focus:outline-none focus:border-[#111111] focus:bg-white transition">
+                            </div>
+
+                            <!-- Informasi Pembayaran E-Wallet atau QRIS -->
+                            <div class="rounded-xl bg-stone-50 border border-stone-200 p-4 text-xs space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-bold text-[#111111]">Pembayaran E-Wallet / QRIS</p>
+                                    <span class="px-2 py-0.5 rounded bg-white border border-stone-200 text-[10px] font-bold text-stone-700">DANA / GoPay / OVO</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="font-mono text-sm font-extrabold text-[#111111] tracking-wide">0812-2419-2712</span>
+                                    <button type="button" onclick="copyNumber()" id="copyBtn"
+                                        class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 hover:border-[#111111] text-[11px] font-semibold text-[#111111] transition cursor-pointer">
+                                        Salin Nomor
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-stone-500 pt-0.5">Transfer tepat sebesar <strong id="payAmountText" class="text-[#111111]">Rp25.000</strong> lalu unggah bukti pembayaran di bawah ini.</p>
+                            </div>
+
+                            <!-- Unggah Bukti Pembayaran -->
+                            <div>
+                                <label for="proofFile" class="block text-xs font-semibold text-[#111111] mb-1.5">Unggah Bukti Pembayaran</label>
+                                <input type="file" id="proofFile" accept="image/*"
+                                    class="w-full text-xs text-stone-500 rounded-xl border border-stone-200 bg-stone-50 p-1.5 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-[#111111] file:text-white file:text-xs file:font-semibold hover:file:bg-stone-800 cursor-pointer">
+                            </div>
+
+                            <button type="submit" id="submitBtnText"
+                                class="w-full py-3.5 px-4 rounded-xl bg-[#111111] hover:bg-stone-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all cursor-pointer mt-2 shadow-sm">
+                                Pesan Kalkulator Komisi &mdash; Rp25.000
+                            </button>
+                        </form>
+
+                        <!-- Ringkasan Tagihan Setelah Submit -->
+                        <div id="invoiceBox" class="hidden mt-6 pt-5 border-t border-stone-100 space-y-3">
+                            <div class="rounded-xl bg-stone-50 border border-stone-200 p-4 text-xs space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-stone-500">Status Pesanan</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">Menunggu Konfirmasi Admin</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-stone-500">Pemilik / Pengelola</span>
+                                    <span id="outOwner" class="font-semibold text-[#111111]"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-stone-500">Nama Barbershop</span>
+                                    <span id="outShop" class="font-semibold text-[#111111]"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-stone-500">Produk Dipilih</span>
+                                    <span id="outProduct" class="font-medium text-[#111111] text-right"></span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-stone-500">Tujuan Pembayaran</span>
+                                    <span class="font-medium text-[#111111]">E-Wallet 0812-2419-2712</span>
+                                </div>
+                                <div class="flex justify-between pt-2 border-t border-stone-200">
+                                    <span class="font-semibold text-stone-700">Total Tagihan</span>
+                                    <span id="outTotal" class="font-extrabold text-[#111111] text-sm"></span>
+                                </div>
+                            </div>
+
+                            <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer"
+                                class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#111111] hover:bg-stone-800 text-white text-xs font-semibold transition shadow-sm">
+                                <span>Kirim Konfirmasi ke WhatsApp Admin</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <p id="formFooterNote" class="text-[11px] text-stone-400 mt-5 leading-relaxed">
+                            File kalkulator dikirimkan langsung ke nomor WhatsApp terdaftar setelah bukti pembayaran diverifikasi oleh Admin BARBERFLOW.
                         </p>
                     </div>
                 </div>
 
             </div>
-
-            <!-- Kolom Kanan: Form Pemesanan Dinamis -->
-            <div class="lg:col-span-5">
-                <div class="bg-white border border-[#D8D6CE] p-6 sm:p-8">
-                    <!-- Header Harga Dinamis -->
-                    <div class="pb-5 mb-6 border-b border-[#D8D6CE] flex items-end justify-between gap-4">
-                        <div>
-                            <p id="formBadgeText" class="text-xs font-medium text-[#52514D]">Pembelian Sekali Bayar</p>
-                            <h2 id="formTitleText" class="text-lg font-bold text-[#141413] mt-0.5">Kalkulator Komisi &amp; Kas Harian</h2>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <span id="formPriceText" class="text-2xl font-extrabold text-[#141413] tracking-tight">Rp25.000</span>
-                            <span id="formPeriodText" class="text-xs text-[#52514D] block">sekali beli</span>
-                        </div>
-                    </div>
-
-                    <form id="orderForm" class="space-y-4">
-                        <div>
-                            <label for="ownerName" class="block text-xs font-semibold text-[#141413] mb-1.5">Nama Pemilik atau Pengelola</label>
-                            <input type="text" id="ownerName" required placeholder="Masukkan nama lengkap Anda"
-                                class="w-full px-3.5 py-2.5 bg-[#F7F6F2] border border-[#D8D6CE] text-sm text-[#141413] placeholder:text-[#52514D]/60 focus:outline-none focus:border-[#141413] focus:bg-white transition">
-                        </div>
-
-                        <div>
-                            <label for="shopName" class="block text-xs font-semibold text-[#141413] mb-1.5">Nama Barbershop</label>
-                            <input type="text" id="shopName" required placeholder="Contoh: Kawali Classic Barbershop"
-                                class="w-full px-3.5 py-2.5 bg-[#F7F6F2] border border-[#D8D6CE] text-sm text-[#141413] placeholder:text-[#52514D]/60 focus:outline-none focus:border-[#141413] focus:bg-white transition">
-                        </div>
-
-                        <div>
-                            <label for="whatsapp" class="block text-xs font-semibold text-[#141413] mb-1.5">Nomor WhatsApp Aktif</label>
-                            <input type="tel" id="whatsapp" required placeholder="08xxxxxxxxxx"
-                                class="w-full px-3.5 py-2.5 bg-[#F7F6F2] border border-[#D8D6CE] text-sm text-[#141413] placeholder:text-[#52514D]/60 focus:outline-none focus:border-[#141413] focus:bg-white transition">
-                        </div>
-
-                        <!-- Informasi Pembayaran E-Wallet atau QRIS -->
-                        <div class="bg-[#ECEEF2] border border-[#D8D6CE] p-4 text-xs space-y-1.5">
-                            <p class="font-bold text-[#141413]">Informasi Pembayaran E-Wallet atau QRIS</p>
-                            <p class="text-[#52514D]">DANA, GoPay, atau OVO: <span class="font-bold text-[#141413]">0812-2419-2712</span></p>
-                            <p class="text-[#52514D]">Nominal transfer tepat sebesar <strong id="payAmountText" class="text-[#141413]">Rp25.000</strong> lalu unggah bukti pembayaran di bawah ini.</p>
-                        </div>
-
-                        <!-- Unggah Bukti Pembayaran -->
-                        <div>
-                            <label for="proofFile" class="block text-xs font-semibold text-[#141413] mb-1.5">Unggah Bukti Pembayaran</label>
-                            <input type="file" id="proofFile" accept="image/*"
-                                class="w-full text-xs text-[#52514D] file:mr-3 file:py-2 file:px-3 file:border file:border-[#D8D6CE] file:bg-[#F7F6F2] file:text-[#141413] file:font-semibold hover:file:bg-[#ECEEF2] cursor-pointer">
-                        </div>
-
-                        <button type="submit" id="submitBtnText"
-                            class="w-full py-3 px-4 bg-[#141413] hover:bg-[#52514D] text-white text-sm font-semibold transition cursor-pointer mt-2">
-                            Pesan Kalkulator Komisi — Rp25.000
-                        </button>
-                    </form>
-
-                    <!-- Ringkasan Tagihan Setelah Submit -->
-                    <div id="invoiceBox" class="hidden mt-6 pt-5 border-t border-[#D8D6CE] space-y-3">
-                        <div class="bg-[#F7F6F2] border border-[#D8D6CE] p-4 text-xs space-y-2">
-                            <div class="flex justify-between">
-                                <span class="text-[#52514D]">Status Pesanan</span>
-                                <span class="font-bold text-[#141413]">Menunggu Konfirmasi Admin</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-[#52514D]">Pemilik / Pengelola</span>
-                                <span id="outOwner" class="font-semibold text-[#141413]"></span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-[#52514D]">Nama Barbershop</span>
-                                <span id="outShop" class="font-semibold text-[#141413]"></span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-[#52514D]">Produk Dipilih</span>
-                                <span id="outProduct" class="font-medium text-[#141413] text-right"></span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-[#52514D]">Tujuan Pembayaran</span>
-                                <span class="font-medium text-[#141413]">E-Wallet 0812-2419-2712</span>
-                            </div>
-                            <div class="flex justify-between pt-2 border-t border-[#D8D6CE]">
-                                <span class="text-[#52514D]">Total Tagihan</span>
-                                <span id="outTotal" class="font-extrabold text-[#141413]"></span>
-                            </div>
-                        </div>
-
-                        <a id="waConfirmBtn" href="#" target="_blank"
-                            class="block w-full text-center py-3 px-4 bg-[#141413] hover:bg-[#52514D] text-white text-xs font-semibold transition">
-                            Kirim Konfirmasi ke WhatsApp Admin
-                        </a>
-                    </div>
-
-                    <p id="formFooterNote" class="text-[11px] text-[#52514D] mt-5 leading-relaxed">
-                        File kalkulator dikirimkan langsung ke nomor WhatsApp terdaftar setelah bukti pembayaran diverifikasi oleh Admin BARBERFLOW.
-                    </p>
-                </div>
-            </div>
-
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-[#D8D6CE] mt-16 py-8">
-        <div class="max-w-5xl mx-auto px-6 text-center sm:text-left">
-            <p class="text-xs text-[#52514D]">Tim RPL SMKN 1 Kawali — Project Based Learning 2026 | PT Inovindo Digital Media</p>
+    <footer class="border-t border-stone-200 bg-white py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-stone-500">
+            <span><strong class="text-[#111111]">BARBERFLOW</strong> &bull; Tim RPL SMKN 1 Kawali &mdash; Project Based Learning 2026</span>
+            <span>PT Inovindo Digital Media</span>
         </div>
     </footer>
 
@@ -330,6 +400,13 @@
 
         let activeTab = 1;
 
+        function copyNumber() {
+            navigator.clipboard.writeText("081224192712");
+            const btn = document.getElementById("copyBtn");
+            btn.textContent = "Tersalin!";
+            setTimeout(() => { btn.textContent = "Salin Nomor"; }, 2000);
+        }
+
         function selectOfferTab(tabNumber) {
             activeTab = tabNumber;
             const data = OFFERS[tabNumber];
@@ -340,20 +417,28 @@
             const panel2 = document.getElementById("panelTab2");
 
             if (tabNumber === 1) {
-                btn1.className = "text-left p-4 sm:p-5 border border-[#141413] bg-[#141413] text-white transition cursor-pointer";
-                btn1.querySelectorAll("span")[2].className = "block text-xs mt-1 opacity-85";
-                btn2.className = "text-left p-4 sm:p-5 border border-[#D8D6CE] bg-white text-[#141413] hover:border-[#141413] transition cursor-pointer";
-                btn2.querySelectorAll("span")[0].className = "block text-[11px] font-bold uppercase tracking-wider text-[#52514D]";
-                btn2.querySelectorAll("span")[2].className = "block text-xs mt-1 text-[#52514D]";
+                btn1.className = "text-left p-5 rounded-2xl border-2 border-[#111111] bg-[#111111] text-white shadow-sm transition-all cursor-pointer";
+                btn1.querySelectorAll("span")[0].className = "text-[11px] font-bold uppercase tracking-wider text-stone-300";
+                btn1.querySelectorAll("span")[1].className = "w-2.5 h-2.5 rounded-full bg-white";
+                btn1.querySelectorAll("span")[3].className = "block text-xs mt-1 text-stone-300 leading-relaxed";
+
+                btn2.className = "text-left p-5 rounded-2xl border-2 border-stone-200 bg-white text-[#111111] hover:border-stone-400 shadow-2xs transition-all cursor-pointer";
+                btn2.querySelectorAll("span")[0].className = "text-[11px] font-bold uppercase tracking-wider text-stone-500";
+                btn2.querySelectorAll("span")[1].className = "w-2.5 h-2.5 rounded-full border border-stone-300";
+                btn2.querySelectorAll("span")[3].className = "block text-xs mt-1 text-stone-500 leading-relaxed";
 
                 panel1.classList.add("active");
                 panel2.classList.remove("active");
             } else {
-                btn2.className = "text-left p-4 sm:p-5 border border-[#141413] bg-[#141413] text-white transition cursor-pointer";
-                btn2.querySelectorAll("span")[0].className = "block text-[11px] font-bold uppercase tracking-wider opacity-75";
-                btn2.querySelectorAll("span")[2].className = "block text-xs mt-1 opacity-85";
-                btn1.className = "text-left p-4 sm:p-5 border border-[#D8D6CE] bg-white text-[#141413] hover:border-[#141413] transition cursor-pointer";
-                btn1.querySelectorAll("span")[2].className = "block text-xs mt-1 text-[#52514D]";
+                btn2.className = "text-left p-5 rounded-2xl border-2 border-[#111111] bg-[#111111] text-white shadow-sm transition-all cursor-pointer";
+                btn2.querySelectorAll("span")[0].className = "text-[11px] font-bold uppercase tracking-wider text-stone-300";
+                btn2.querySelectorAll("span")[1].className = "w-2.5 h-2.5 rounded-full bg-white";
+                btn2.querySelectorAll("span")[3].className = "block text-xs mt-1 text-stone-300 leading-relaxed";
+
+                btn1.className = "text-left p-5 rounded-2xl border-2 border-stone-200 bg-white text-[#111111] hover:border-stone-400 shadow-2xs transition-all cursor-pointer";
+                btn1.querySelectorAll("span")[0].className = "text-[11px] font-bold uppercase tracking-wider text-stone-500";
+                btn1.querySelectorAll("span")[1].className = "w-2.5 h-2.5 rounded-full border border-stone-300";
+                btn1.querySelectorAll("span")[3].className = "block text-xs mt-1 text-stone-500 leading-relaxed";
 
                 panel2.classList.add("active");
                 panel1.classList.remove("active");
